@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Dashboard</title>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/employeedashboard.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="top">
+      <div class="logo">
+        <h2>
+          <img src="../../image/logo.png" alt="Company Logo" 
+               style="height:30px; vertical-align:middle; margin-right:2px; margin-bottom:5px;">
+          <span class="Company">MITHER3</span>
+        </h2>
+      </div>
+      <div class="close">
+        <span class="material-symbols-outlined">close</span>
+      </div>
+    </div>
+
+    <nav class="sidebar">
+      <a href="dashboard.html">
+        <span class="material-symbols-outlined">grid_view</span>
+        <h3>Dashboard</h3>
+      </a>
+      <a href="archiveReq.html">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <h3>Archiving</h3>
+      </a>
+      <a href="#" class="active">
+        <span class="material-symbols-outlined">groups</span>
+        <h3>Employee</h3>
+      </a>
+      <a href="Feedback&Complaints.html">
+        <span class="material-symbols-outlined">chat</span>
+        <h3>Feedback/<br>Complaints</h3>
+        <span class="badge">3</span>
+      </a>
+      <a href="account.html">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        <h3>Accounts</h3>
+      </a>
+      <a href="accValidation.html">
+        <span class="material-symbols-outlined">business</span>
+        <h3>Accounts/Branch</h3>
+      </a>
+      <a id="logoutBtn" href="#" class="logout"> 
+        <span class="material-symbols-outlined">logout</span>
+        <h3>Logout</h3>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <div class="dashboard">
+
+      <!-- Header -->
+      <div class="header">Employee Dashboard</div>
+
+      <!-- Dashboard Grid -->
+      <div class="grid">
+
+        <!-- Attendance Calendar -->
+        <div class="card">
+          <div class="calendar-header">
+            <button id="prevMonth">&lt;</button>
+            <div id="monthYear"></div>
+            <button id="nextMonth">&gt;</button>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+
+        <!-- Total Employees -->
+        <a href="totalEmployees.html" class="card total-employees">
+          <span class="material-symbols-outlined icon">groups</span>
+          <h3>Total Employees</h3>
+          <h1 id="totalEmployees">0</h1>
+          <div class="progress">
+            <svg width="80" height="80">
+              <circle r="30" cy="40" cx="40"></circle>
+              <text x="40" y="45" text-anchor="middle" class="circle-text">0%</text>
+            </svg>
+          </div>
+          <small>Updated Today</small>
+        </a>
+      </div>
+
+      <!-- Shift Info -->
+      <div class="grid shifts-grid">
+        <div class="card">Shift in Progress<br><strong></strong></div>
+        <div class="card">Last Shift<br><strong></strong></div>
+        <div class="card">Next Shift<br><strong></strong></div>
+      </div>
+
+      <!-- Attendance Section -->
+      <div class="attendance-header">
+        <button>Attendance</button>
+
+          <button id="notifBtn" class="notif-btn">
+            <span class="material-symbols-outlined">notifications</span>
+            <span id="notifDot" class="notif-dot"></span>
+          </button>
+      </div>
+
+      <!-- Notification Modal -->
+      <div id="notifModal" class="notif-modal">
+        <div class="notif-content">
+          <span class="close-btn" onclick="document.getElementById('notifModal').style.display='none'">&times;</span>
+          <h3>Attendance Alerts</h3>
+          <ul id="notifList"></ul>
+        </div>
+      </div>
+
+      <!-- Attendance Table -->
+      <div class="card">
+        <table class="status-table">
+          <thead>
+            <tr>
+              <th>Guards on Duty</th>
+              <th>Time Log Photo</th>
+              <th>Time-In</th>
+              <th>Time-Out</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="../employeedashboard.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+    <div class="container">
+  <!-- Sidebar -->
+  <aside>
+    <div class="top">
+      <div class="logo">
+        <h2>
+          <img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:2px; margin-bottom: 5px;">
+          <span class="Company">MITHER3</span>
+        </h2>
+      </div>
+      <div class="close">
+        <span class="material-symbols-outlined">close</span>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <a href="guardduty.html">
+        <span class="material-symbols-outlined">grid_view</span>
+        <h3>Dashboard</h3>
+      </a>
+      <a href="employeeProfile.html" class="active">
+        <span class="material-symbols-outlined">group</span>
+        <h3>Profile</h3>
+      </a>
+      <a id="logoutBtn" href="#" class="logout"> 
+        <span class="material-symbols-outlined">logout</span>
+        <h3>Logout</h3>
+      </a>
+    </div>
+  </aside>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      <img src="../../image/logo.png" alt="Employee Photo" class="profile-photo">
+
+      <div class="basic-info">
+        <h3>Basic Information</h3>
+        <p>PSL No.: <span contenteditable="false">12345</span></p>
+        <p>S.S.S. No.: <span contenteditable="false">67890</span></p>
+        <p>TIN No.: <span contenteditable="false">111222</span></p>
+        <p>Cel No.: <span contenteditable="false">09123456789</span></p>
+        <p>Shift: <span contenteditable="false">Day</span></p>
+        <p>Status: <span contenteditable="false">Active</span></p>
+        <p>Expiry Date: <span contenteditable="false">2025-12-31</span></p>
+        <p>Badge No.: <span contenteditable="false">EMP123</span></p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active">Overview</button>
+      <button class="tab" >Credentials</button>
+      <button class="tab" >Attendance</button>
+    </div>
+
+    <main><!-- Overview -->
+    <div class="overview">
+      <h4>Personal Data</h4>
+      <div class="data-grid">
+        <p>Surname: <span contenteditable="false">Doe</span></p>
+        <p>First Name: <span contenteditable="false">John</span></p>
+        <p>MI: <span contenteditable="false">A</span></p>
+        <p>Date of Birth: <span contenteditable="false">1990-01-01</span></p>
+        <p>Present Address: <span contenteditable="false">Manila</span></p>
+        <p>Place of Birth: <span contenteditable="false">Quezon City</span></p>
+        <p>Prev Address: <span contenteditable="false">Cebu</span></p>
+        <p>Citizenship: <span contenteditable="false">Filipino</span></p>
+        <p>Weight: <span contenteditable="false">70kg</span></p>
+        <p>Language Spoken: <span contenteditable="false">English</span></p>
+        <p>Age: <span contenteditable="false">34</span></p>
+        <p>Height: <span contenteditable="false">170cm</span></p>
+        <p>Religion: <span contenteditable="false">Catholic</span></p>
+        <p>Civil Status: <span contenteditable="false">Single</span></p>
+        <p>Color of Hair: <span contenteditable="false">Black</span></p>
+        <p>Color of Eyes: <span contenteditable="false">Brown</span></p>
+      </div>
+
+      <h4>Educational Background</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Name of School/University</th>
+            <th>Inclusive Date</th>
+            <th>Degree</th>
+            <th>Date Grad’td</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="false">ABC Elementary</td>
+            <td contenteditable="false">2000-2006</td>
+            <td contenteditable="false">N/A</td>
+            <td contenteditable="false">2006</td>
+          </tr>
+          <tr>
+            <td contenteditable="false">XYZ High School</td>
+            <td contenteditable="false">2006-2010</td>
+            <td contenteditable="false">N/A</td>
+            <td contenteditable="false">2010</td>
+          </tr>
+          <tr>
+            <td contenteditable="false">State University</td>
+            <td contenteditable="false">2010-2014</td>
+            <td contenteditable="false">BSIT</td>
+            <td contenteditable="false">2014</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </main>
+  </div>
+  <script src="../auth.js"></script>
+  <script src="../profile.js"></script>
+</body>
+</html>

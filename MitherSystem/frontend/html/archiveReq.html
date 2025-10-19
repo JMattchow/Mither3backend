@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archiving Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/archiveReq.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <div class="top">
+        <div class="logo">
+          <h2>
+            <img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:2px; margin-bottom: 5px;">
+            <span class="Company">MITHER3</span>
+          </h2>
+        </div>
+      </div>
+      <div class="sidebar">
+        <a href="dashboard.html"><span class="material-symbols-outlined">grid_view</span><h3>Dashboard</h3></a>
+        <a href="#" class="active"><span class="material-symbols-outlined">inventory_2</span><h3>Archiving</h3></a>
+        <a href="employeedashboard.html"><span class="material-symbols-outlined">groups</span><h3>Employee</h3></a>
+        <a href="Feedback&Complaints.html"><span class="material-symbols-outlined">chat</span><h3>Feedback/<br />Complaints</h3><span class="badge">3</span></a>
+        <a href="account.html"><span class="material-symbols-outlined">manage_accounts</span><h3>Accounts</h3></a>
+        <a href="accValidation.html"><span class="material-symbols-outlined">business</span><h3>Accounts/Branch</h3></a>
+        <a id="logoutBtn" href="#" class="logout"><span class="material-symbols-outlined">logout</span><h3>Logout</h3></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section class="applicants-section">
+        <h2>Employee Records Pending Archiving</h2>
+        <div style="margin-bottom: 1rem;">
+          <button class="approve-btn" onclick="openArchiveModal()">Create New Archive</button>
+        </div>
+
+        <!-- Archive Modal -->
+        <div id="archiveModal" class="modal">
+          <div class="modal-content formal-modal large">
+            <span class="close-btn" onclick="closeArchiveModal()">&times;</span>
+            <h2>New Employee Archive</h2>
+
+            <form id="multiStepForm">
+              <!-- STEP 1 -->
+              <div class="step active" id="step1">
+                <div class="input-group">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" name="name" placeholder="Enter full name" required />
+                </div>
+
+                <div class="input-group">
+                  <label for="badgeNo">Enter badgeNo</label>
+                  <input type="text" id="badgeNo" name="badgeNo" placeholder="Enter badgeNo" required />
+                </div>
+
+                <div class="input-group">
+                  <label for="position">Position</label>
+                  <input type="text" id="position" name="position" value="Guard" readonly />
+                </div>
+
+                <h3>Clearances</h3>
+                <div class="input-group"><label>Barangay Clearance</label><input type="file" id="barangay" name="barangayClearance" accept=".pdf"/></div>
+                <div class="input-group"><label>Police Clearance</label><input type="file" id="police" name="policeClearance" accept=".pdf"/></div>
+                <div class="input-group"><label>DI Clearance</label><input type="file" id="di" name="diClearance" accept=".pdf"/></div>
+                <div class="input-group"><label>NBI Clearance</label><input type="file" id="nbi" name="nbiClearance" accept=".pdf"/></div>
+
+                <div class="buttons"><button type="button" onclick="nextStep()">Next</button></div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="step" id="step2">
+                <h3>Background Documents</h3>
+                <div class="input-group"><label>Personal & Family History</label><input type="file" id="personal" name="personalHistory" accept=".pdf"/></div>
+                <div class="input-group"><label>Residence History</label><input type="file" id="residence" name="residenceHistory" accept=".pdf"/></div>
+                <div class="input-group"><label>Marital Status</label><input type="file" id="marital" name="maritalStatus" accept=".pdf"/></div>
+                <div class="input-group"><label>Physical & Mental Data</label><input type="file" id="physical" name="physicalData" accept=".pdf"/></div>
+                <div class="input-group"><label>Educational Data</label><input type="file" id="education" name="educationData" accept=".pdf"/></div>
+                <div class="input-group"><label>Character Reference</label><input type="file" id="reference" name="characterReference" accept=".pdf"/></div>
+                <div class="input-group"><label>Employment History</label><input type="file" id="employment" name="employmentHistory" accept=".pdf"/></div>
+                <div class="input-group"><label>Neighborhood Investigation</label><input type="file" id="neighborhood" name="neighborhoodInvestigation" accept=".pdf"/></div>
+                <div class="input-group"><label>Military Record</label><input type="file" id="military" name="militaryRecord" accept=".pdf"/></div>
+
+                <div class="buttons btn_group">
+                  <button type="button" class="btn" onclick="prevStep()">Go Back</button>
+                  <button type="button" class="btn" onclick="nextStep()">Next</button>
+                </div>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="step" id="step3">
+                <h3>Verification & Preview</h3>
+                <p>Below are the uploaded credentials. Missing files will be marked ❌</p>
+                <div id="verificationContainer"></div>
+
+                <div class="buttons btn_group">
+                  <button type="button" class="btn" onclick="prevStep()">Go Back</button>
+                  <button type="submit" class="btn">Finalize Archive</button>
+                </div>
+              </div>
+            </form>
+            <div id="submissionStatus"></div>
+          </div>
+        </div>
+
+        <div class="exam-table-container">
+          <table class="exam-table" id="archiveTable">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Date Requested</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="archiveTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content formal-modal">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>Employee Archive Details</h2>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="approve-btn" onclick="openApproveModal()">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Approve Modal -->
+  <div id="approveModal" class="modal">
+    <div class="modal-content formal-modal large">
+      <span class="close-btn" onclick="closeApproveModal()">&times;</span>
+      <h2>New Guard Record</h2>
+
+      <form id="approveForm">
+
+        <!-- PROFILE UPLOAD -->
+        <div class="profile-upload">
+          <img id="profilePreview" src="../../image/default-profile.png">
+          <input type="file" name="employeeProfile" id="profileImageInput" accept="image/*">
+        </div>
+
+        <!-- BASIC INFORMATION -->
+        <div class="form-section">
+          <h3>Basic Information</h3>
+          <div class="form-grid two-column">
+            <label>PSL No.:</label><input type="text" name="pslNo" pattern="^[A-Za-z0-9-]+$" required>
+            <label>S.S.S. No.:</label><input type="text" name="sssNo" pattern="^[0-9]{10,12}$" required>
+            <label>TIN No.:</label><input type="text" name="tinNo" pattern="^[0-9]{9,12}$" required>
+            <label>Cel No.:</label><input type="tel" name="celNo" pattern="^09[0-9]{9}$" required>
+            <label>Status:</label><input type="text" name="status" disabled>
+            <label>Badge No.:</label><input type="text" name="badgeNo" pattern="^[0-9]+$" required>
+            <label>Branch:</label>
+            <select name="branch" id="branchSelect" required>
+              <option value="">Select Branch</option>
+            </select>
+            <label for="shift">Shift:</label>
+            <select name="shift" required>
+              <option value="">Choose time of shift</option>
+            </select>
+            <label>Expiry Date:</label><input type="text" name="expiryDate" disabled>
+            <label>Salary:</label><input type="number" name="salary" min="1" disabled>
+            <input type="hidden" name="name" id="approveName">
+            <!-- email will be visible / required -->
+            <!-- keep a hidden role -->
+            <input type="hidden" name="role" value="employee">
+          </div>
+        </div>
+
+        <!-- PERSONAL DATA -->
+        <div class="form-section">
+          <h3>Personal Data</h3>
+          <div class="form-grid two-column">
+            <label>Email:</label><input type="email" name="email" id="approveEmail" required>
+            <label>Date of Birth:</label><input type="date" name="dateOfBirth" required>
+            <label>Present Address:</label><input type="text" name="presentAddress" required>
+            <label>Place of Birth:</label><input type="text" name="placeOfBirth" required>
+            <label>Previous Address:</label><input type="text" name="prevAddress" required>
+            <label>Citizenship:</label><input type="text" name="citizenship" pattern="^[A-Za-z ]+$" required>
+            <label>Weight (kg):</label><input type="number" name="weight" min="30" max="200" required>
+            <label>Language Spoken:</label><input type="text" name="languageSpoken" required>
+            <label>Age:</label><input type="number" name="age" min="18" max="65" required>
+            <label>Height (cm):</label><input type="number" name="height" min="100" max="250" required>
+            <label>Religion:</label><input type="text" name="religion" required>
+            <label>Civil Status:</label><input type="text" name="civilStatus" required>
+            <label>Color of Hair:</label><input type="text" name="colorOfHair" required>
+            <label>Color of Eyes:</label><input type="text" name="colorOfEyes" required>
+          </div>
+        </div>
+
+        <!-- EDUCATIONAL BACKGROUND -->
+        <div class="form-section">
+          <h3>Educational Background</h3>
+          <table class="education-table" id="educationTable">
+            <thead>
+              <tr>
+                <th>School/University</th>
+                <th>Inclusive Date</th>
+                <th>Degree</th>
+                <th>Date Grad’td</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" name="school[]" required></td>
+                <td><input type="text" name="inclusiveDate[]" required></td>
+                <td><input type="text" name="degree[]" required></td>
+                <td><input type="text" name="dateGraduated[]" required></td>
+                <td><button type="button" class="remove-row">Remove</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-footer">
+            <button type="button" id="addEducationBtn" class="add-row">Add Row</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="submit-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../archiveReq.js"></script>
+  <script src="../auth.js"></script>
+</body>
+</html>

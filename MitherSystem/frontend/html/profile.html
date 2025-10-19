@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/profile.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <div class="top">
+        <div class="logo">
+          <h2>
+            <img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:2px; margin-bottom: 5px;">
+            <span class="Company">MITHER3</span>
+          </h2>
+        </div>
+        <div class="close">
+          <span class="material-symbols-outlined">close</span>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <a href="dashboard.html">
+          <span class="material-symbols-outlined">grid_view</span>
+          <h3>Dashboard</h3>
+        </a>
+       <a href="archiveReq.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <h3>Archiving</h3>
+            </a>
+        <a href="#" class="active">
+          <span class="material-symbols-outlined">groups</span>
+          <h3>Employee</h3>
+        </a>
+        <a href="Feedback&Complaints.html">
+          <span class="material-symbols-outlined">chat</span>
+          <h3>Feedback/<br>Complaints</h3>
+          <span class="badge">3</span>
+        </a>
+        <a href="account.html">
+          <span class="material-symbols-outlined">manage_accounts</span>
+          <h3>Accounts</h3>
+        </a>
+        <a href="accValidation.html">
+                <span class="material-symbols-outlined">business</span>
+                <h3>Accounts/Branch</h3>
+            </a>
+        <a id="logoutBtn" href="#" class="logout"> 
+          <span class="material-symbols-outlined">logout</span>
+          <h3>Logout</h3>
+        </a>
+      </div>
+    </aside>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <img id="employeePhoto" src="../../image/logo.png" alt="Employee Photo" class="profile-photo">
+
+        <div class="basic-info">
+          <h3>Basic Information</h3>
+          <p>PSL No.: <span id="pslNo" contenteditable="false"></span></p>
+          <p>S.S.S. No.: <span id="sssNo" contenteditable="false"></span></p>
+          <p>TIN No.: <span id="tinNo" contenteditable="false"></span></p>
+          <p>Cel No.: <span id="cellNo" contenteditable="false"></span></p>
+          <p>Shift: <span id="shift" contenteditable="false"></span></p>
+          <p>Status: <span id="status" contenteditable="false"></span></p>
+          <p>Expiry Date: <span id="expiryDate" contenteditable="false"></span></p>
+          <p>Badge No.: <span id="badgeNo" contenteditable="false"></span></p>
+          <p>Branch: <span id="branch" contenteditable="false"></span></p>
+          <p>Salary: <span id="salary" contenteditable="false"></span></p>
+        </div>
+
+        <div class="action-buttons">
+          <button id="compareBtn">COMPARE</button>
+          <button id="editBtn">EDIT</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-target="overviewSection">Overview</button>
+        <button class="tab" data-target="credentialsSection">Credentials</button>
+        <button class="tab" data-target="attendanceSection">Attendance</button>
+      </div>
+
+      <main>
+        <!-- Overview -->
+        <div class="tab-content" id="overviewSection">
+          <h4>Personal Data</h4>
+          <div class="data-grid">
+            <p>Full Name: <span id="fullName" contenteditable="false"></span></p>
+            <p>Email: <span id="email" contenteditable="false"></span></p>
+            <p>Date of Birth: <span id="dob" contenteditable="false"></span></p>
+            <p>Present Address: <span id="presentAddress" contenteditable="false"></span></p>
+            <p>Place of Birth: <span id="birthPlace" contenteditable="false"></span></p>
+            <p>Prev Address: <span id="previousAddress" contenteditable="false"></span></p>
+            <p>Citizenship: <span id="citizenship" contenteditable="false"></span></p>
+            <p>Weight: <span id="weight" contenteditable="false"></span></p>
+            <p>Language Spoken: <span id="language" contenteditable="false"></span></p>
+            <p>Age: <span id="age" contenteditable="false"></span></p>
+            <p>Height: <span id="height" contenteditable="false"></span></p>
+            <p>Religion: <span id="religion" contenteditable="false"></span></p>
+            <p>Civil Status: <span id="civilStatus" contenteditable="false"></span></p>
+            <p>Color of Hair: <span id="hairColor" contenteditable="false"></span></p>
+            <p>Color of Eyes: <span id="eyeColor" contenteditable="false"></span></p>
+          </div>
+
+          <h4>Educational Background</h4>
+          <table id="educationTable">
+            <thead>
+              <tr>
+                <th>Name of School/University</th>
+                <th>Inclusive Date</th>
+                <th>Degree</th>
+                <th>Date Grad’td</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Credentials -->
+        <div class="tab-content" id="credentialsSection" style="display:none;">
+          <h4>Credentials</h4>
+          <div class="data-grid">
+            <p>Barangay Clearance: <span id="barangayClearance"></span></p>
+            <p>Police Clearance: <span id="policeClearance"></span></p>
+            <p>DI Clearance: <span id="diClearance"></span></p>
+            <p>NBI Clearance: <span id="nbiClearance"></span></p>
+            <p>Personal History: <span id="personalHistory"></span></p>
+            <p>Residence History: <span id="residenceHistory"></span></p>
+            <p>Marital Status: <span id="maritalStatus"></span></p>
+            <p>Physical Data: <span id="physicalData"></span></p>
+            <p>Education Data: <span id="educationData"></span></p>
+            <p>Character Reference: <span id="characterReference"></span></p>
+            <p>Employment History: <span id="employmentHistory"></span></p>
+            <p>Neighborhood Investigation: <span id="neighborhoodInvestigation"></span></p>
+            <p>Military Record: <span id="militaryRecord"></span></p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="attendanceSection" style="display:none;">
+  <h4>Attendance Records</h4>
+  <div class="attendance-wrapper">
+    <!-- Left: Attendance Table -->
+    <div class="attendance-history">
+      <h3>Weekly Attendance History</h3>
+      <table id="attendanceTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Shift Time</th>
+            <th>Time In</th>
+            <th>Time Out</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5" style="text-align:center;">Loading attendance...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Right: Attendance Chart -->
+    <div class="attendance-rate-card">
+      <h3>Attendance Rate</h3>
+      <div class="chart-container">
+        <canvas id="attendanceChart" width="250" height="250"></canvas>
+        <div id="attendancePercentage" class="attendance-percentage">0%</div>
+      </div>
+    </div>
+  </div>
+
+  
+
+<div id="monthlyReportModal" class="modal">
+  <div class="modal-content">
+    <span id="closeMonthlyModal" class="close">&times;</span>
+    <div class="monthly-report">
+      <h3>Monthly Attendance History</h3>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+  <button id="downloadMonthlyAttendance" style="padding:5px 10px; cursor:pointer;">Download</button>
+</div>
+      <div class="table-wrapper" style="overflow-x:auto;">
+        <table id="monthlyAttendanceTable" class="monthly-table">
+          <thead></thead>
+          <tbody>
+            <tr><td colspan="21" style="text-align:center;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <script src="../profile.js"></script>
+</body>
+</html>

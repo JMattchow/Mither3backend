@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="container">
+    <aside>
+        <div class="top">
+            <div class="logo">
+                <h2><img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:2spx; margin-bottom: 5px;"><span class="Company">MITHER3</span></h2>
+            </div>
+            <div class="close">
+                <span class="material-symbols-outlined">close</span>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <a href="#" class="active">
+                <span class="material-symbols-outlined">grid_view</span>
+                <h3>Dashboard</h3>
+            </a>
+            <a href="archiveReq.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <h3>Archiving</h3>
+            </a>
+            <a href="employeedashboard.html">
+                <span class="material-symbols-outlined">groups</span>
+                <h3>Employee</h3>
+            </a>
+            <a href="Feedback&Complaints.html">
+                <span class="material-symbols-outlined">chat</span>
+                <h3>Feedback/<br>Complaints</h3>
+                <span class="badge">3</span>
+            </a>
+            <a href="account.html">
+                <span class="material-symbols-outlined">manage_accounts</span>
+                <h3>Accounts</h3>
+            </a>
+            <a href="accValidation.html">
+                <span class="material-symbols-outlined">business</span>
+                <h3>Accounts/Branch</h3>
+            </a>
+            <a id="logoutBtn" href="#" class="logout"> 
+                <span class="material-symbols-outlined">logout</span>
+                <h3>Logout</h3>
+            </a>
+        </div>
+    </aside>
+
+    <main>
+  <h1>Dashboard</h1>
+  
+  <div class="employees">
+    <!-- Total Employees -->
+    <div class="TotalEmployee">
+      <span class="material-symbols-outlined">person</span>
+      <div class="middle">
+        <div class="left">
+          <h3>Total Employees</h3>
+          <h1 id="totalCount">0</h1>
+        </div>
+        <div class="Active">
+          <svg>
+            <circle id="totalCircle" r="30" cy="40" cx="40"></circle>
+          </svg>
+          <div class="number" id="totalPercent">0%</div>
+        </div>
+      </div>
+      <small>Updated Today</small>
+    </div>
+
+    <!-- Active Employees -->
+    <div class="ActiveEmployees">
+      <span class="material-symbols-outlined">person</span>
+      <div class="middle">
+        <div class="left">
+          <h3>Active Employees</h3>
+          <h1 id="activeCount">0</h1>
+        </div>
+        <div class="Active">
+          <svg>
+            <circle id="activeCircle" r="30" cy="40" cx="40"></circle>
+          </svg>
+          <div class="number" id="activePercent">0%</div>
+        </div>
+      </div>
+      <small>Updated Today</small>
+    </div>
+
+    <!-- Inactive Employees -->
+    <div class="InactiveEmployees">
+      <span class="material-symbols-outlined">person</span>
+      <div class="middle">
+        <div class="left">
+          <h3>Inactive Employees</h3>
+          <h1 id="inactiveCount">0</h1>
+        </div>
+        <div class="Active">
+          <svg>
+            <circle id="inactiveCircle" r="30" cy="40" cx="40"></circle>
+          </svg>
+          <div class="number" id="inactivePercent">0%</div>
+        </div>
+      </div>
+      <small>Updated Today</small>
+    </div>
+  </div>
+
+  <!-- Horizontal Bar Graph Section -->
+  <div class="dashboard-stats">
+    <!-- Complaints Rating -->
+    <div class="complaints-bargraph">
+      <h2>Complaints Ratings</h2>
+      <div class="bar-container">
+        <div class="bar" data-rating="5">
+          <span class="label">5 Stars</span>
+          <div class="bar-fill"></div>
+          <span class="count">0</span>
+        </div>
+        <div class="bar" data-rating="4">
+          <span class="label">4 Stars</span>
+          <div class="bar-fill"></div>
+          <span class="count">0</span>
+        </div>
+        <div class="bar" data-rating="3">
+          <span class="label">3 Stars</span>
+          <div class="bar-fill"></div>
+          <span class="count">0</span>
+        </div>
+        <div class="bar" data-rating="2">
+          <span class="label">2 Stars</span>
+          <div class="bar-fill"></div>
+          <span class="count">0</span>
+        </div>
+        <div class="bar" data-rating="1">
+          <span class="label">1 Star</span>
+          <div class="bar-fill"></div>
+          <span class="count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leave Requests -->
+    <div class="LeaveRequests">
+      <span class="material-symbols-outlined">event_note</span>
+      <div class="middle">
+        <div class="left">
+          <h3>Leave Requests</h3>
+          <h1 id="leaveCount">0</h1>
+        </div>
+
+      </div>
+      <small>Updated Today</small>
+    </div>
+  </div>
+
+  <!-- Recent Complaints -->
+  <div class="recentcomplaints">
+    <h2>Recent Complaints</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="complaints-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+
+
+    <div class="right">
+      <div class="top">
+        <button id="menu_bar">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="theme-toggler">
+          <span class="material-symbols-outlined active">light_mode</span>
+          <span class="material-symbols-outlined">dark_mode</span>
+        </div>
+        <div class="profile">
+          <div class="info">
+            <p><b>Emil</b></p>
+            <p>Admin</p>
+          </div>
+          <div class="profile-picture">
+            <img src="image/profilepic.webp" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="recent_notifications">
+        <div class="notif-header">
+          <h2>Notifications</h2>
+          <button id="notifBtn" class="notif-btn">
+            <span class="material-symbols-outlined">notifications</span>
+            <span id="notifDot" class="notif-dot"></span>
+          </button>
+        </div>
+        <div class="notificationslist"></div>
+      </div>
+      <div class="complaint_trends">
+        <h2>Complaints Trends</h2>
+        <div class="chart-container">
+          <canvas id="complaintschart"></canvas>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- ===== Ticket Modal ===== -->
+<div id="ticketModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Ticket Details</h3>
+    </div>
+    <div class="modal-body">
+      <p><strong>Name:</strong> <span id="modalName"></span></p>
+      <p><strong>Subject:</strong> <span id="modalSubject"></span></p>
+      <p><strong>Reported Employee:</strong> <span id="modalReportedEmployee">N/A</span></p>
+      <p><strong>Source:</strong> <span id="modalSource"></span></p>
+      <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+      <p><strong>Rating:</strong> <span id="modalRating"></span></p>
+      <p><strong>Date:</strong> <span id="modalDate"></span></p>
+      <hr>
+      <p><strong>Concern:</strong></p>
+      <div id="modalConcern" class="concern-box"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn close" id="closeBtn">Close</button>
+      <button class="btn complete" id="markCompletedBtn">Mark as Completed</button>
+    </div>
+  </div>
+</div>
+
+<script src="../dashboard.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

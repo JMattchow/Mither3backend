@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticketing Dashboard - Mither3</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/Feedback&Complaints.css">
+</head>
+
+<body>
+  <div class="container">
+    <aside>
+      <div class="top">
+        <div class="logo">
+          <h2>
+            <img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:5px; margin-bottom:5px;">
+            <span class="Company">MITHER3</span>
+          </h2>
+        </div>
+        <div class="close">
+          <span class="material-symbols-outlined">close</span>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <a href="dashboard.html">
+          <span class="material-symbols-outlined">grid_view</span>
+          <h3>Dashboard</h3>
+        </a>
+        <a href="archiveReq.html">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <h3>Archiving</h3>
+        </a>
+        <a href="employeedashboard.html">
+          <span class="material-symbols-outlined">groups</span>
+          <h3>Employee</h3>
+        </a>
+        <a href="#" class="active">
+          <span class="material-symbols-outlined">chat</span>
+          <h3>Feedback/<br>Complaints</h3>
+          <span class="badge">3</span>
+        </a>
+        <a href="account.html">
+          <span class="material-symbols-outlined">manage_accounts</span>
+          <h3>Accounts</h3>
+        </a>
+        <a href="accValidation.html">
+          <span class="material-symbols-outlined">business</span>
+          <h3>Accounts/Branch</h3>
+        </a>
+        <a id="logoutBtn" href="#" class="logout">
+          <span class="material-symbols-outlined">logout</span>
+          <h3>Logout</h3>
+        </a>
+      </div>
+    </aside>
+
+    <main>
+      <div class="applicants-section">
+        <h2>Feedback & Complaints</h2>
+        <div class="table-container">
+          <table id="ticketsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ====== MODAL FOR TICKET DETAILS ====== -->
+  <div id="ticketModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Ticket Details</h3>
+      
+      </div>
+      <div class="modal-body">
+        <p><strong>Name:</strong> <span id="modalName"></span></p>
+        <p><strong>Subject:</strong> <span id="modalSubject"></span></p>
+        <p><strong>Reported Employee:</strong> <span id="modalReportedEmployee">N/A</span></p>
+        <p><strong>Source:</strong> <span id="modalSource"></span></p>
+        <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+        <p><strong>Rating:</strong> <span id="modalRating"></span></p>
+        <p><strong>Date:</strong> <span id="modalDate"></span></p>
+        <hr>
+        <p><strong>Concern:</strong></p>
+        <div id="modalConcern" class="concern-box"></div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn close" id="closeBtn">Close</button>
+        <button class="btn complete" id="markCompletedBtn">Mark as Completed</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../Feedback&Complaints.js"></script>
+  <script src="../auth.js"></script>
+</body>
+</html>

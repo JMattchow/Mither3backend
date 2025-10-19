@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/account.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <div class="top">
+        <div class="logo">
+          <h2><img src="../../image/logo.png" style="height:30px; vertical-align:middle; margin-right:2spx; margin-bottom: 5px;"><span class="Company">MITHER3</span></h2>
+        </div>
+        <div class="close">
+          <span class="material-symbols-outlined">close</span>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <a href="dashboard.html">
+          <span class="material-symbols-outlined">grid_view</span>
+          <h3>Dashboard</h3>
+        </a>
+        <a href="archiveReq.html">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <h3>Archiving</h3>
+        </a>
+        <a href="employeedashboard.html">
+          <span class="material-symbols-outlined">groups</span>
+          <h3>Employee</h3>
+        </a>
+        <a href="Feedback&Complaints.html">
+          <span class="material-symbols-outlined">chat</span>
+          <h3>Feedback/<br>Complaints</h3>
+          <span class="badge">3</span>
+        </a>
+        </a>
+        <a href="account.html" class="active">
+          <span class="material-symbols-outlined">manage_accounts</span>
+          <h3>Accounts</h3>
+        </a>
+        <a href="accValidation.html" class="#">
+          <span class="material-symbols-outlined">business</span>
+          <h3>Accounts/Branch</h3>
+        </a>
+        <a id="logoutBtn" href="#" class="logout"> 
+          <span class="material-symbols-outlined">logout</span>
+          <h3>Logout</h3>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <h1>Account Management</h1>
+
+      <div class="account-section">
+        <form id="registerForm" class="account-form">
+  <h2>Create Account</h2>
+  <input type="text" id="name" placeholder="Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="password" placeholder="Password" required>
+  
+  <select id="role" required>
+    <option value="">Select Role</option>
+    <option value="employee">Employee</option>
+    <option value="hr">HR</option>
+    <option value="client">Client</option>
+  </select>
+
+  <!-- ✅ Branch dropdown (for employee/client only) -->
+  <select id="branch" disabled>
+    <option value="">Select Branch (Employee/Client only)</option>
+  </select>
+
+  <input type="text" id="badgeNumber" placeholder="Badge Number (Employee only)" maxlength="8" pattern="\d{1,9}">
+  <input type="text" id="hrIdNumber" placeholder="HR ID (HR only)" maxlength="8" pattern="\d{1,9}">
+  <input type="text" id="clientIdNumber" placeholder="Client ID (Client only)" maxlength="8" pattern="\d{1,9}">
+
+  <button type="submit">Register</button>
+</form>
+
+<div class="users-list">
+  <h2>All Users</h2>
+  <table id="usersTable">
+    <thead>
+      <tr>
+        <th>Name</th><th>Email</th><th>Role</th><th>Special ID</th><th>Branch</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+      </div>
+    </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../account.js"></script>
+</body>
+</html>

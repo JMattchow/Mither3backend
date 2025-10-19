@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* changed from center to flex-start to prevent top border cut */
+  padding-top: 40px; /* add some space at the top */
+}
+
+/* Container */
+.register-container {
+  background: #ffffff;
+  padding: 3rem 2.5rem; /* increased padding for a bigger form */
+  border: 2px solid #131315;
+  border-radius: 14px; /* slightly bigger radius */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  width: 480px; /* bigger width */
+  max-width: 95%;
+  transition: transform 0.2s ease-in-out;
+}
+
+.register-container:hover {
+  transform: translateY(-3px);
+}
+
+.register-container h2 {
+  margin-bottom: 2.2rem;
+  color: #131315;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+/* Two-column grid for inputs */
+form .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px; /* more space between inputs */
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #222;
+  font-size: 14px;
+}
+
+/* Inputs */
+form input {
+  width: 100%;
+  padding: 14px 12px; /* bigger input height */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem; /* more spacing under each input */
+}
+
+form input:focus {
+  border-color: #131315;
+  box-shadow: 0 0 5px rgba(19, 19, 21, 0.3);
+  outline: none;
+}
+
+/* Guard's Shift Inputs Inline */
+.shift-inputs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1.2rem;
+}
+
+.shift-inputs input {
+  flex: 1;
+}
+
+/* File input */
+input[type="file"] {
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+
+/* Button */
+form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 1.2rem;
+  background: #131315;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+form button:hover {
+  background: #333;
+}
+
+/* Error message */
+.error {
+  margin-top: 1rem;
+  color: red;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 550px) {
+  body {
+    padding-top: 20px;
+  }
+
+  .register-container {
+    width: 95%;
+    padding: 2rem 1.5rem;
+  }
+
+  form .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px 0;
+  }
+
+  .shift-inputs {
+    flex-direction: column;
+  }
+}
+
+/* Profile Preview */
+.profile-preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.8rem;
+  text-align: center;
+}
+
+.profile-preview-container img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #131315;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 0.8rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-preview-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.profile-upload-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #131315;
+  cursor: pointer;
+  background: #f0f2f5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.profile-upload-label:hover {
+  background: #e0e2e5;
+  border-color: #131315;
+}
+
+#profileImage {
+  display: none; /* hidden, user clicks label */
+}
